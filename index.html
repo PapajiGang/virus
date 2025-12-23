@@ -338,13 +338,13 @@
     <div class="tiktok-overlay" id="tiktokOverlay">
         <button class="close-tiktok" id="closeTiktok">&times;</button>
         <iframe class="tiktok-frame" id="tiktokFrame" src=""></iframe>
-        <div class="tiktok-message">VIRUS TELAH MEMBLOKIR SELURUH AKSES ANDA!</div>
+        <div class="tiktok-message">VIRUS TELAH MEMBLOKIR AKSES ANDA!</div>
     </div>
     
     <div class="redirect-message" id="redirectMessage">
         <h2>⚠️ PERINGATAN ⚠️</h2>
-        <p>Anda gagal memasukkan kode, silahkan beli kode akses</p>
-        <button class="redirect-btn" id="redirectBtn">Buy Access</button>
+        <p>Anda gagal memasukkan kode, Silahkan Beli Code Akses</p>
+        <button class="redirect-btn" id="redirectBtn">BUY ACCESS</button>
     </div>
 
     <script>
@@ -598,10 +598,7 @@
                     </div>
                 `;
             } else {
-                // Reset timer
-                clearTimeout(timer);
-                timeLeft = 30;
-                startCountdown();
+                // TIDAK MERESET TIMER - TIMER TERUS BERJALAN
                 
                 // Efek error
                 codeInput.style.animation = 'shake 0.5s';
