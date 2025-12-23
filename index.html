@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SISTEM TERKOMPROMI ⚠️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #000;
+            color: #0f0;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .virus-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23000"/><text x="50%" y="50%" font-size="20" fill="%230f0" text-anchor="middle" dominant-baseline="middle">ERROR</text></svg>');
+            background-size: cover;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; }
+            25% { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; }
+            50% { text-shadow: 2px 0 #00ffff, -2px 0 #ff0000; }
+            75% { text-shadow: -2px 0 #00ffff, 2px 0 #ff0000; }
+            100% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; }
+        }
+        
+        .warning {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .code-input {
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 1rem;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            width: 300px;
+            text-align: center;
+            outline: none;
+        }
+        
+        .code-input::placeholder {
+            color: #0f0;
+            opacity: 0.7;
+        }
+        
+        .submit-btn {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+        
+        .submit-btn:hover {
+            background: #0a0;
+            transform: scale(1.05);
+        }
+        
+        .matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .matrix-char {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            color: #0f0;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-align: right;
+        }
+        
+        .error-log {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 0.9rem;
+            max-width: 40%;
+            text-align: left;
+            line-height: 1.5;
+        }
+        
+        .error-line {
+            margin-bottom: 5px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="virus-container" id="virusScreen">
+        <div class="matrix" id="matrix"></div>
+        
+        <div class="warning">⚠️ PERINGATAN ⚠️</div>
+        <div class="message">
+            SISTEM ANDA TELAH TERKOMPROMI!<br>
+            UNTUK MEMULIHKAN SISTEM, MASUKKAN KODE AMAN:
+        </div>
+        
+        <input type="text" class="code-input" id="codeInput" placeholder="MASUKKAN KODE" maxlength="20">
+        <button class="submit-btn" id="submitBtn">KIRIM</button>
+        
+        <div class="hint">Petunjuk: Kode = "VIRUS123"</div>
+        
+        <div class="error-log" id="errorLog">
+            <div class="error-line">[ERROR] Sistem keamanan terdeteksi...</div>
+            <div class="error-line">[WARNING] Firewall dinonaktifkan...</div>
+            <div class="error-line">[INFO] Mengenkripsi file...</div>
+        </div>
+    </div>
+
+    <script>
+        // Mencegah pengguna keluar dari halaman
+        window.addEventListener('beforeunload', function(e) {
+            const message = 'Anda yakin ingin keluar? Sistem tidak aman!';
+            e.returnValue = message;
+            return message;
+        });
+        
+        // Mencegah tombol back
+        window.history.pushState(null, null, window.location.href);
+        window.addEventListener('popstate', function() {
+            window.history.pushState(null, null, window.location.href);
+        });
+        
+        // Mencegah shortcut keyboard
+        document.addEventListener('keydown', function(e) {
+            // Mencegah Alt + Arrow (navigasi)
+            if (e.altKey && (e.keyCode === 37 || e.keyCode === 39)) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mencegah F5 (refresh)
+            if (e.keyCode === 116) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mencegah Ctrl + R (refresh)
+            if (e.ctrlKey && e.keyCode === 82) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mencegah Ctrl + W (tutup tab)
+            if (e.ctrlKey && e.keyCode === 87) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mencegah Ctrl + Shift + I (dev tools)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mencegah F12 (dev tools)
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Efek matrix rain
+        const matrix = document.getElementById('matrix');
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        
+        function createMatrixChar() {
+            const char = document.createElement('div');
+            char.className = 'matrix-char';
+            char.textContent = chars[Math.floor(Math.random() * chars.length)];
+            char.style.left = Math.random() * 100 + '%';
+            char.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            char.style.opacity = Math.random() * 0.5 + 0.5;
+            matrix.appendChild(char);
+            
+            setTimeout(() => {
+                char.remove();
+            }, 8000);
+        }
+        
+        setInterval(createMatrixChar, 100);
+        
+        // Log error simulasi
+        const errorLog = document.getElementById('errorLog');
+        const errorMessages = [
+            '[ERROR] Gagal mengakses file sistem...',
+            '[WARNING] Terdeteksi aktivitas mencurigakan...',
+            '[INFO] Menghapus file penting...',
+            '[CRITICAL] Kerentanan keamanan ditemukan...',
+            '[ALERT] Virus menyebar ke jaringan lokal...',
+            '[INFO] Mencuri data pribadi...'
+        ];
+        
+        function addErrorLog() {
+            const line = document.createElement('div');
+            line.className = 'error-line';
+            line.textContent = errorMessages[Math.floor(Math.random() * errorMessages.length)];
+            errorLog.appendChild(line);
+            
+            // Hapus log terlama jika terlalu banyak
+            if (errorLog.children.length > 10) {
+                errorLog.removeChild(errorLog.firstChild);
+            }
+        }
+        
+        setInterval(addErrorLog, 3000);
+        
+        // Validasi kode
+        const codeInput = document.getElementById('codeInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const virusScreen = document.getElementById('virusScreen');
+        
+        function checkCode() {
+            const code = codeInput.value.toUpperCase();
+            if (code === 'VIRUS123') {
+                // Hapus overlay virus
+                virusScreen.style.display = 'none';
+                
+                // Hapus event listener yang mencegah keluar
+                window.removeEventListener('beforeunload', function(){});
+                window.removeEventListener('popstate', function(){});
+                
+                // Tampilkan pesan sukses
+                document.body.innerHTML = `
+                    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #111; color: #0f0; font-family: monospace; text-align: center; padding: 2rem;">
+                        <div>
+                            <h1 style="font-size: 3rem; margin-bottom: 1rem;">✓ SISTEM AMAN</h1>
+                            <p style="font-size: 1.5rem;">Semua ancaman telah dinetralisir</p>
+                            <p style="margin-top: 2rem; opacity: 0.7;">Ini hanya prank virus simulasi</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Efek error
+                codeInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    codeInput.style.animation = '';
+                }, 500);
+                
+                // Tambah pesan error
+                const errorMsg = document.createElement('div');
+                errorMsg.style.color = '#f00';
+                errorMsg.style.marginTop = '1rem';
+                errorMsg.textContent = 'KODE SALAH! COBA LAGI';
+                codeInput.parentNode.insertBefore(errorMsg, codeInput.nextSibling);
+                
+                setTimeout(() => {
+                    errorMsg.remove();
+                }, 3000);
+            }
+        }
+        
+        submitBtn.addEventListener('click', checkCode);
+        codeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkCode();
+            }
+        });
+        
+        // Efek shake untuk input error
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
